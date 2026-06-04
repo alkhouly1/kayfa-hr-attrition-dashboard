@@ -385,6 +385,9 @@ remote_filter = make_filter("Remote Work", "remote_work", df)
 wlb_filter = make_filter("Work-Life Balance", "work_life_balance", df)
 overtime_filter = make_filter("Overtime", "overtime", df)
 job_role_filter = make_filter("Job Role", "job_role", df)
+job_satisfaction_filter = make_filter("Job Satisfaction", "job_satisfaction", df)
+marital_status_filter = make_filter("Marital Status", "marital_status", df)
+education_filter = make_filter("Education Level", "education_level", df)
 
 filtered_df = df[
     (df["gender"].isin(gender_filter)) &
@@ -393,6 +396,9 @@ filtered_df = df[
     (df["work_life_balance"].isin(wlb_filter)) &
     (df["overtime"].isin(overtime_filter)) &
     (df["job_role"].isin(job_role_filter))
+    & (df["job_satisfaction"].isin(job_satisfaction_filter)) &
+    (df["marital_status"].isin(marital_status_filter)) &
+    (df["education_level"].isin(education_filter))
 ].copy()
 
 if filtered_df.empty:
